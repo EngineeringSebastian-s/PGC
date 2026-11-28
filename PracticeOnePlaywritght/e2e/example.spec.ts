@@ -1,4 +1,4 @@
-import {test, expect} from '@playwright/test';
+import {test, expect} from '../fixtures/base'
 
 test('Abrir tools y validar titulo', async ({page}) => {
     await page.goto('/');
@@ -6,7 +6,7 @@ test('Abrir tools y validar titulo', async ({page}) => {
     await page.pause();
 });
 
-test('Buscar un martillo', async ({page}) => {
+test('Buscar un martillo', async ({page, carritoConMartillo}) => {
     await page.goto('/');
     await page.getByTestId('search-query').click();
     await page.getByTestId('search-query').fill('Hammer');
