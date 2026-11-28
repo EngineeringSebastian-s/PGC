@@ -7,7 +7,7 @@ type MyFixtures = {
 
 export const test = base.extend <MyFixtures>({
 
-    carritoConMartillo: async ({ page } , use) => {
+    carritoConMartillo: async ({ page} , use) => {
         await page.goto('/');
         await page.getByTestId('search-query').click();
         await page.getByTestId('search-query').fill('Hammer');
@@ -19,3 +19,5 @@ export const test = base.extend <MyFixtures>({
         await page.pause();
     }
 });
+
+export {expect};
