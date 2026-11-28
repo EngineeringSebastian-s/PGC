@@ -14,6 +14,7 @@ export const test = base.extend <MyFixtures>({
         await page.keyboard.press('Enter');
         await page.getByText('Claw Hammer with Shock Reduction Grip', {exact: true}).click();
         await page.locator("//*[@class='btn-success-btn']").click();
+
         await expect(page.getByTestId('cart-quantity')).toHaveText('1');
         await page.getByTestId('cart-quantity').click();
         await page.pause();
