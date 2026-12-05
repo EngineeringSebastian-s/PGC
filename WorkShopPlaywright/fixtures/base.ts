@@ -78,20 +78,9 @@ export const test = base.extend<{}, MyWorkerFixtures>({
         await page.waitForTimeout(2000); // el video alcanza a mostrar el cultivo recién creado
         await page.close();
 
+        // No hace falta borrar el cultivo aquí: el proyecto teardown (e2e/cuenta.teardown.ts) elimina la cuenta y
+        // SmartPot borra con ella todos sus cultivos.
         await use({nombre, url});
-
-        // Teardown (después de que terminan los tests del worker). SmartPot permite máximo 5 cultivos virtuales por
-        // cuenta: con BORRAR_CULTIVO=true el cultivo se elimina; si no, queda en la cuenta para revisarlo a mano.
-        if (process.env.BORRAR_CULTIVO === 'true') {
-            const limpieza = await browser.newPage({storageState: sesion});
-            await limpieza.goto(`${url}?tab=settings`);
-            await limpieza.getByRole('button', {name: 'Eliminar', exact: true}).click();
-            const confirmar = limpieza.getByRole('dialog');
-            await confirmar.getByLabel('Nombre del cultivo').fill(nombre);
-            await confirmar.getByRole('button', {name: 'Eliminar definitivamente'}).click();
-            await expect(limpieza).toHaveURL(/\/app\/crops$/);
-            await limpieza.close();
-        }
     }, {scope: 'worker', timeout: 120_000}],
 });
 

@@ -27,4 +27,5 @@ setup('registrar la cuenta del .env una sola vez', async ({page}) => {
         await expect(page).toHaveURL(/\/app/);
         setup.info().annotations.push({type: 'registro', description: 'Cuenta creada con los datos del .env.'});
     }
+    await page.waitForTimeout(2000); // pausa final para que el video muestre el resultado
 });

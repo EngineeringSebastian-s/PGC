@@ -31,6 +31,12 @@ export default defineConfig({
             // Corre una sola vez antes que todo: registra la cuenta del .env.
             name: 'setup',
             testMatch: /.*\.setup\.ts/,
+            teardown: 'teardown',
+        },
+        {
+            // Corre una sola vez después de todo (ciclo cerrado): elimina la cuenta desde Perfil.
+            name: 'teardown',
+            testMatch: /.*\.teardown\.ts/,
         },
         {
             // El login no va aquí con storageState fijo: lo hace el fixture de worker de fixtures/base.ts.

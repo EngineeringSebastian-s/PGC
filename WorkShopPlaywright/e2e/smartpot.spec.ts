@@ -8,6 +8,7 @@ test.describe('Workshop SmartPot', () => {
         await expect(page).toHaveURL(/\/app/);
         await expect(page.getByRole('link', {name: 'Cultivos', exact: true})).toBeVisible();
         await expect(page.getByText(process.env.FIRSTNAME!).first()).toBeVisible();
+        await page.waitForTimeout(2000); // pausa final para que el video muestre el resultado
     });
 
     test('Crear cultivo virtual de fresas al aire libre, media sombra, manual y en tubos NFT', async ({page, cultivoVirtual}) => {
@@ -36,6 +37,7 @@ test.describe('Workshop SmartPot', () => {
             await secciones.getByRole('button', {name: 'Simulación'}).click();
             await expect(page.getByRole('radio', {name: /^Manual/})).toBeChecked();
         });
+        await page.waitForTimeout(2000); // pausa final para que el video muestre el resultado
     });
 
     test('Encender un actuador en la sección Control del cultivo virtual', async ({page, cultivoVirtual}) => {
@@ -55,5 +57,7 @@ test.describe('Workshop SmartPot', () => {
         await expect(orden).toBeVisible();
         await expect(orden).toContainText('Ejecutado', {timeout: 60_000});
         await expect(page.getByText(/Encendido · se apaga en/)).toBeVisible();
+        await page.getByRole('heading', {name: 'Últimos comandos'}).scrollIntoViewIfNeeded();
+        await page.waitForTimeout(3000); // pausa final: ventilador encendido y comando "Ejecutado" en pantalla
     });
 });
