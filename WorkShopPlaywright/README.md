@@ -18,7 +18,7 @@ Pruebas E2E con Playwright contra la versión en producción de **https://smartp
 | `e2e/auth.setup.ts`      | Proyecto `setup`: corre **una vez** antes que todo y registra la cuenta. Si la cuenta ya existe (por ejemplo, una ejecución interrumpida), SmartPot responde *"Ya existe una cuenta con este correo"*, no se crea otra y se sigue. |
 | `fixtures/base.ts`       | Los **fixtures de worker**: `sesion` (login) y `cultivoVirtual` (crea el cultivo). También sobrescribe `storageState` para que cada test arranque con la sesión iniciada.                                                          |
 | `e2e/smartpot.spec.ts`   | Los tests: login, verificación del cultivo creado y encendido del actuador en Control.                                                                                                                                             |
-| `e2e/cuenta.teardown.ts` | Proyecto `teardown`: corre **una vez** después de todos los tests (aunque alguno falle) y elimina la cuenta desde **Perfil**.                                                                                                      |
+| `e2e/account.teardown.ts` | Proyecto `teardown`: corre **una vez** después de todos los tests (aunque alguno falle) y elimina la cuenta desde **Perfil**.                                                                                                      |
 | `.env` / `.env.example`  | Datos de la cuenta y opciones. El `.env` no se sube a git.                                                                                                                                                                         |
 
 ### Cómo funcionan los fixtures de worker
@@ -41,7 +41,7 @@ sesion (login) → Perfil → "Eliminar mi cuenta" → "Sí, eliminar todo"
 - Un fixture de worker no puede usar `page` (es de cada test), por eso abre su propia página con `browser.newPage()`.
 - Todo lo que va **después** de `await use(...)` es el *teardown*: corre cuando el worker termina.
 - `auth.setup.ts` importa de `@playwright/test` y no de `fixtures/base.ts`, porque al registrarse todavía no hay
-  sesión que reutilizar. `cuenta.teardown.ts` sí importa de `fixtures/base.ts`: reutiliza el fixture `sesion`.
+  sesión que reutilizar. `account.teardown.ts` sí importa de `fixtures/base.ts`: reutiliza el fixture `sesion`.
 - El `setup` declara `teardown: 'teardown'` en la config. Así Playwright corre el proyecto `teardown` cuando terminan
   todos los proyectos que dependen de `setup`. Borrar la cuenta en el teardown de un fixture de worker no serviría:
   si un test falla, Playwright reinicia el worker y la cuenta desaparecería a mitad de la ejecución.
@@ -115,7 +115,7 @@ Running 5 tests using 1 worker
   ✓  2 [chromium] › e2e\smartpot.spec.ts › Workshop SmartPot › Login con la cuenta del .env
   ✓  3 [chromium] › e2e\smartpot.spec.ts › Workshop SmartPot › Crear cultivo virtual de fresas al aire libre, media sombra, manual y en tubos NFT
   ✓  4 [chromium] › e2e\smartpot.spec.ts › Workshop SmartPot › Encender un actuador en la sección Control del cultivo virtual
-  ✓  5 [teardown] › e2e\cuenta.teardown.ts › eliminar la cuenta desde Perfil
+  ✓  5 [teardown] › e2e\account.teardown.ts › eliminar la cuenta desde Perfil
   5 passed (1.1m)
 ```
 

@@ -78,7 +78,7 @@ export const test = base.extend<{}, MyWorkerFixtures>({
         await page.waitForTimeout(2000); // el video alcanza a mostrar el cultivo recién creado
         await page.close();
 
-        // No hace falta borrar el cultivo aquí: el proyecto teardown (e2e/cuenta.teardown.ts) elimina la cuenta y
+        // No hace falta borrar el cultivo aquí: el proyecto teardown (e2e/account.teardown.ts) elimina la cuenta y
         // SmartPot borra con ella todos sus cultivos.
         await use({nombre, url});
     }, {scope: 'worker', timeout: 120_000}],
