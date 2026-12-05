@@ -12,14 +12,14 @@ Pruebas E2E con Playwright contra la versión en producción de **https://smartp
 
 ## Estructura
 
-| Archivo | Qué hace |
-| --- | --- |
-| `playwright.config.ts` | Carga el `.env` y define tres proyectos: `setup` → `chromium` → `teardown`. Graba trace, video y capturas de **todos** los tests y aplica `slowMo` para que los videos se vean a ritmo humano. |
-| `e2e/auth.setup.ts` | Proyecto `setup`: corre **una vez** antes que todo y registra la cuenta. Si la cuenta ya existe (por ejemplo, una ejecución interrumpida), SmartPot responde *"Ya existe una cuenta con este correo"*, no se crea otra y se sigue. |
-| `fixtures/base.ts` | Los **fixtures de worker**: `sesion` (login) y `cultivoVirtual` (crea el cultivo). También sobrescribe `storageState` para que cada test arranque con la sesión iniciada. |
-| `e2e/smartpot.spec.ts` | Los tests: login, verificación del cultivo creado y encendido del actuador en Control. |
-| `e2e/cuenta.teardown.ts` | Proyecto `teardown`: corre **una vez** después de todos los tests (aunque alguno falle) y elimina la cuenta desde **Perfil**. |
-| `.env` / `.env.example` | Datos de la cuenta y opciones. El `.env` no se sube a git. |
+| Archivo                  | Qué hace                                                                                                                                                                                                                           |
+|--------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `playwright.config.ts`   | Carga el `.env` y define tres proyectos: `setup` → `chromium` → `teardown`. Graba trace, video y capturas de **todos** los tests y aplica `slowMo` para que los videos se vean a ritmo humano.                                     |
+| `e2e/auth.setup.ts`      | Proyecto `setup`: corre **una vez** antes que todo y registra la cuenta. Si la cuenta ya existe (por ejemplo, una ejecución interrumpida), SmartPot responde *"Ya existe una cuenta con este correo"*, no se crea otra y se sigue. |
+| `fixtures/base.ts`       | Los **fixtures de worker**: `sesion` (login) y `cultivoVirtual` (crea el cultivo). También sobrescribe `storageState` para que cada test arranque con la sesión iniciada.                                                          |
+| `e2e/smartpot.spec.ts`   | Los tests: login, verificación del cultivo creado y encendido del actuador en Control.                                                                                                                                             |
+| `e2e/cuenta.teardown.ts` | Proyecto `teardown`: corre **una vez** después de todos los tests (aunque alguno falle) y elimina la cuenta desde **Perfil**.                                                                                                      |
+| `.env` / `.env.example`  | Datos de la cuenta y opciones. El `.env` no se sube a git.                                                                                                                                                                         |
 
 ### Cómo funcionan los fixtures de worker
 
@@ -128,18 +128,18 @@ Con `SLOW_MO=1000` la ejecución tarda alrededor de un minuto; con `SLOW_MO=0`, 
    normal) o si ya existía.
 2. **Videos de los fixtures de worker**: el login y la creación del cultivo ocurren en `browser.newPage()`, fuera
    de los tests, así que sus videos no salen en el reporte. Quedan en:
-   - `test-results/fixture-sesion/*.webm`: el login (uno por worker; el teardown también inicia sesión).
-   - `test-results/fixture-cultivo-virtual/*.webm`: el diálogo **Nuevo cultivo** completo.
+    - `test-results/fixture-sesion/*.webm`: el login (uno por worker; el teardown también inicia sesión).
+    - `test-results/fixture-cultivo-virtual/*.webm`: el diálogo **Nuevo cultivo** completo.
 3. **Trace** de un test puntual: `npx playwright show-trace test-results/<carpeta-del-test>/trace.zip`. Muestra
    cada acción con el DOM, la red y la consola de ese momento.
 4. **En la web**: como el teardown elimina la cuenta, para revisarla corre con `CONSERVAR_CUENTA=true`. Luego
-   entra a https://smartpot.app con la cuenta del `.env`, ve a **Cultivos** y abre el cultivo
-   **"Fresas Workshop &lt;número&gt;"** de la ejecución:
-   - Encabezado: *Fresa en tubos NFT* y la etiqueta *Virtual*.
-   - **Ajustes**: *Al aire libre* y *Media sombra* seleccionados.
-   - **Simulación**: modo *Manual*.
-   - **Control**: en *Últimos comandos* aparece *"Encender ventilador por 5 min"* con estado *Ejecutado* (el
-     ventilador se apaga solo a los 5 minutos).
+   entra a https://smartpot.app con la cuenta del `.env`, ve a **Cultivos** y abre el cultivo **"Fresas Workshop
+   &lt;número&gt;"** de la ejecución:
+    - Encabezado: *Fresa en tubos NFT* y la etiqueta *Virtual*.
+    - **Ajustes**: *Al aire libre* y *Media sombra* seleccionados.
+    - **Simulación**: modo *Manual*.
+    - **Control**: en *Últimos comandos* aparece *"Encender ventilador por 5 min"* con estado *Ejecutado* (el
+      ventilador se apaga solo a los 5 minutos).
 
    La siguiente ejecución normal (sin `CONSERVAR_CUENTA`) encuentra la cuenta, sigue con ella y la elimina al final.
 
@@ -155,13 +155,13 @@ CONSERVAR_CUENTA=true npx playwright test
 
 ## Problemas comunes
 
-| Síntoma | Causa y solución |
-| --- | --- |
-| Falla el `setup` y no corre nada más | Los tests de `chromium` dependen de `setup`. Revisa que el `.env` exista y tenga `BASE_URL`. |
-| Falla el login en el fixture `sesion` | La cuenta ya existía con **otra** contraseña. Usa el `PASSWORD` con el que se registró o cambia `MAIL`. |
+| Síntoma                                           | Causa y solución                                                                                                                                                                                                               |
+|---------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Falla el `setup` y no corre nada más              | Los tests de `chromium` dependen de `setup`. Revisa que el `.env` exista y tenga `BASE_URL`.                                                                                                                                   |
+| Falla el login en el fixture `sesion`             | La cuenta ya existía con **otra** contraseña. Usa el `PASSWORD` con el que se registró o cambia `MAIL`.                                                                                                                        |
 | *Has alcanzado el límite de 5 cultivos virtuales* | Solo pasa si corres muchas veces seguidas con `CONSERVAR_CUENTA=true`: cada ejecución suma un cultivo y SmartPot permite 5 virtuales por cuenta. Corre una vez sin esa variable y la cuenta se elimina con todos sus cultivos. |
-| Falla el `teardown` | La cuenta queda creada; la siguiente ejecución la reutiliza y la elimina al final. |
-| El switch del ventilador no se habilita | La simulación del cultivo no está en línea; el test espera hasta 60 s. Revisa el estado del servicio. |
+| Falla el `teardown`                               | La cuenta queda creada; la siguiente ejecución la reutiliza y la elimina al final.                                                                                                                                             |
+| El switch del ventilador no se habilita           | La simulación del cultivo no está en línea; el test espera hasta 60 s. Revisa el estado del servicio.                                                                                                                          |
 
 ## Cambios respecto a la base de clase
 

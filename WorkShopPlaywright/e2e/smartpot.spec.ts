@@ -11,7 +11,10 @@ test.describe('Workshop SmartPot', () => {
         await page.waitForTimeout(2000); // pausa final para que el video muestre el resultado
     });
 
-    test('Crear cultivo virtual de fresas al aire libre, media sombra, manual y en tubos NFT', async ({page, cultivoVirtual}) => {
+    test('Crear cultivo virtual de fresas al aire libre, media sombra, manual y en tubos NFT', async ({
+                                                                                                          page,
+                                                                                                          cultivoVirtual
+                                                                                                      }) => {
         await test.step('El cultivo aparece en la sección Cultivos', async () => {
             await page.goto('/app');
             await page.getByRole('link', {name: 'Cultivos', exact: true}).click();

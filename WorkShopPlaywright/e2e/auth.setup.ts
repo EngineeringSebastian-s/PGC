@@ -22,7 +22,10 @@ setup('registrar la cuenta del .env una sola vez', async ({page}) => {
     await expect(cuentaNueva.or(cuentaExistente)).toBeVisible();
 
     if (await cuentaExistente.isVisible()) {
-        setup.info().annotations.push({type: 'registro', description: 'La cuenta ya existía: no se registró de nuevo.'});
+        setup.info().annotations.push({
+            type: 'registro',
+            description: 'La cuenta ya existía: no se registró de nuevo.'
+        });
     } else {
         await expect(page).toHaveURL(/\/app/);
         setup.info().annotations.push({type: 'registro', description: 'Cuenta creada con los datos del .env.'});
