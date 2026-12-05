@@ -1,23 +1,22 @@
 import {test as base, expect} from '@playwright/test'
 
 type MyFixtures = {
-    carritoConMartillo: void;
-    carritoConMartilloVacio: void;
+    // Deja la "Sauce Labs Backpack" en el carrito antes de que arranque el test.
+    carritoConMochila: void;
 }
 
-export const test = base.extend <MyFixtures>({
+export const test = base.extend<MyFixtures>({
 
-    carritoConMartillo: async ({page}, use) => {
-        await page.goto('/');
-        await page.getByTestId('search-query').click();
-        await page.getByTestId('search-query').fill('Hammer');
-        await page.keyboard.press('Enter');
-        await page.getByText('Claw Hammer with Shock Reduction Grip', {exact: true}).click();
-        await page.locator("//*[@class='btn-success-btn']").click();
+    carritoConMochila: async ({page}, use) => {
+        // No hace login: la página ya trae la sesión de auth.setup.ts (storageState del proyecto chromium).
+        await page.goto('/inventory.html');
+        await page.getByTestId('add-to-cart-sauce-labs-backpack').click();
+        await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
 
-        await expect(page.getByTestId('cart-quantity')).toHaveText('1');
-        await page.getByTestId('cart-quantity').click();
-        await page.pause();
+        await use();
+
+        // Después de use(): limpieza. No hace falta: cada test abre un contexto nuevo y el carrito de SauceDemo
+        // vive en el localStorage de ese contexto.
     }
 });
 

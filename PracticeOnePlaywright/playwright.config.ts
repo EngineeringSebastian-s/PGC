@@ -1,5 +1,10 @@
-import {defineConfig, devices} from '@playwright/test';
+import {defineConfig} from '@playwright/test';
 
+/**
+ * Práctica 1: Toolshop (practicesoftwaretesting.com), SIN login.
+ * No usa .env ni proyecto "setup": todos los tests navegan la tienda como visitante.
+ * El login (SauceDemo, .env y auth.setup.ts) vive en PracticeTwoPlaywright.
+ */
 export default defineConfig({
     testDir: './e2e',
     fullyParallel: false,
@@ -23,7 +28,10 @@ export default defineConfig({
                 channel: 'chromium',
                 viewport: null,
                 launchOptions: {
-                    args: ['--start-maximized'],
+                    // --start-maximized solo aplica con ventana (--headed). Sin ventana (headless), viewport: null
+                    // deja una ventana angosta y Toolshop esconde el carrito tras el menú hamburguesa:
+                    // --window-size fija un escritorio de 1920x1080 en los dos modos.
+                    args: ['--start-maximized', '--window-size=1920,1080'],
                 }
             },
         },

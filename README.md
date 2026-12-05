@@ -20,6 +20,19 @@ como extensión.
 Además, [`PracticeOne/guia-web`](PracticeOne/guia-web) es una guía interactiva que recorre los tests
 de los puntos 1 y 2 paso a paso, pensada para proyectar en la exposición.
 
+## Playwright — pruebas E2E
+
+Cada carpeta es un proyecto independiente (su propio `package.json`, config y `node_modules`). La regla para no
+mezclarlas: **sin login → Toolshop (práctica 1); con login → SauceDemo (práctica 2)**.
+
+| Carpeta                                          | Sitio                                           | Login                  | Temas                                                  |
+|--------------------------------------------------|-------------------------------------------------|------------------------|--------------------------------------------------------|
+| [`PracticeOnePlaywright`](PracticeOnePlaywright) | [Toolshop](https://practicesoftwaretesting.com) | No                     | Config base, localizadores, fixtures                   |
+| [`PracticeTwoPlaywright`](PracticeTwoPlaywright) | [SauceDemo](https://www.saucedemo.com)          | Sí (`.env`)            | Variables de entorno, proyecto `setup`, `storageState` |
+| [`WorkShopPlaywright`](WorkShopPlaywright)       | [SmartPot](https://smartpot.app)                | Sí (registro + `.env`) | Fixtures de worker, `setup` y `teardown`               |
+
+En cada carpeta: `npm ci`, `npx playwright install chromium` y `npm test`.
+
 ## Arranque rápido
 
 Hay dos caminos. **Con Docker** no hace falta instalar ni un SDK:
@@ -100,6 +113,9 @@ PGC/
 ├── docker-compose.yml              # un servicio por stack
 ├── docker/php.Dockerfile           # única imagen propia (PHP + Composer)
 ├── scripts/                        # verificar / preparar entorno y correr todo
+├── PracticeOnePlaywright/          # Playwright 1: Toolshop, sin login (fixtures)
+├── PracticeTwoPlaywright/          # Playwright 2: SauceDemo, con login (.env + setup + storageState)
+├── WorkShopPlaywright/             # Workshop: SmartPot (fixtures de worker, setup y teardown)
 └── PracticeOne/
     ├── GUIDE.md                    # guion de la presentación
     ├── p1-java/                    # puntos 1 y 2 (JUnit 5 + Mockito)

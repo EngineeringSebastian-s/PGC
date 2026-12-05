@@ -1,0 +1,19 @@
+{
+  "name": "practice-one-playwright",
+  "version": "1.0.0",
+  "description": "Práctica 1 de Playwright: Toolshop (practicesoftwaretesting.com), sin login. Localizadores y fixtures.",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6"
+  }
+}

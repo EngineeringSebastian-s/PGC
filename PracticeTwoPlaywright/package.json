@@ -1,9 +1,15 @@
 {
-  "name": "practiceplaywritght",
+  "name": "practice-two-playwright",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {},
+  "description": "Práctica 2 de Playwright: SauceDemo (saucedemo.com), con login. Variables de entorno, proyecto setup y storageState.",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report"
+  },
   "keywords": [],
   "type": "commonjs",
   "devDependencies": {
