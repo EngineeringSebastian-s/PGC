@@ -50,7 +50,7 @@ test.describe('Workshop SmartPot', () => {
         const ventilador = page.getByRole('switch', {name: 'Ventilador', exact: true});
         await expect(ventilador).not.toBeChecked();
         // El switch se habilita cuando la simulación del cultivo está en línea.
-        await expect(ventilador).toBeEnabled({timeout: 60_000});
+        await expect(ventilador).toBeEnabled({timeout: 60_000});// dentro del export
 
         await page.getByLabel('Duración de Ventilador').selectOption('300');
         await ventilador.click();
