@@ -21,6 +21,10 @@ export default defineConfig({
 
     projects: [
         {
+            name: 'setup',
+            testMatch: /.*\.setup\ts/
+        },
+        {
             name: 'chromium',
             use: {
                 channel: 'chromium',
@@ -29,6 +33,7 @@ export default defineConfig({
                     args: ['--start-maximized'],
                 }
             },
+            dependencies: ['setup'],
         },
     ],
 
