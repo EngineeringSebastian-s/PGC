@@ -13,6 +13,7 @@ export default defineConfig({
         screenshot: 'only-on-failure',
         locale: 'en-ES',
         testIdAttribute: 'data-test',
+        video: 'retain-on-failure',
     },
 
     projects: [
