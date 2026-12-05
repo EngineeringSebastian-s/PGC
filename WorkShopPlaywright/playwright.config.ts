@@ -27,12 +27,7 @@ export default defineConfig({
     {
       name: 'chromium',
       use: {
-        channel: 'chromium',
-        viewport: null,
-        launchOptions: {
-          args: ['--start-maximized'],
-        }
-      },
+        ...devices['Desktop Chrome'], storageState: '.auth/user.json'},
       dependencies: ['setup'],
     },
   ],
