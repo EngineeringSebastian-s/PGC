@@ -33,6 +33,12 @@ mezclarlas: **sin login → Toolshop (práctica 1); con login → SauceDemo (pr�
 
 En cada carpeta: `npm ci`, `npx playwright install chromium` y `npm test`.
 
+## Taller PagosYa — tipos de prueba
+
+[`WorkShopPayNow`](WorkShopPayNow) es un taller de análisis: la estrategia de pruebas de una plataforma fintech
+(tipos de prueba, escenarios de falla, casos de prueba, pipeline CI/CD y gestión de la configuración). Se entrega como
+PDF y DOCX generados desde Markdown; el detalle y cómo regenerarlos están en su [README](WorkShopPayNow/README.md).
+
 ## Arranque rápido
 
 Hay dos caminos. **Con Docker** no hace falta instalar ni un SDK:
@@ -116,6 +122,7 @@ PGC/
 ├── PracticeOnePlaywright/          # Playwright 1: Toolshop, sin login (fixtures)
 ├── PracticeTwoPlaywright/          # Playwright 2: SauceDemo, con login (.env + setup + storageState)
 ├── WorkShopPlaywright/             # Workshop: SmartPot (fixtures de worker, setup y teardown)
+├── WorkShopPayNow/                 # Taller PagosYa: estrategia de pruebas (Markdown → DOCX y PDF)
 └── PracticeOne/
     ├── GUIDE.md                    # guion de la presentación
     ├── p1-java/                    # puntos 1 y 2 (JUnit 5 + Mockito)
