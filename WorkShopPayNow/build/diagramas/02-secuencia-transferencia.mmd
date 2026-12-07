@@ -1,0 +1,23 @@
+sequenceDiagram
+  actor A as Usuario A
+  participant APP as App web o móvil
+  participant API as API REST
+  participant BD as Base de datos
+  participant COLA as Cola de eventos
+  actor B as Usuario B
+
+  A->>APP: Transferir $500.000 a B
+  APP->>API: POST /v1/transferencias
+  API->>BD: Débito A + crédito B + movimiento
+  Note over API,BD: Punto 1. Si débito y crédito no van en la misma transacción, uno puede quedar sin el otro
+  BD-->>API: Confirmación (commit)
+  API->>COLA: Evento TransferenciaAprobada
+  API-->>APP: 201 Created y comprobante
+  APP-->>A: Transferencia exitosa
+  Note over COLA,B: Punto 2. Si el crédito o la notificación dependen de la cola y el consumidor está detenido, B no ve el dinero
+  B->>APP: Consultar saldo
+  APP->>API: GET /v1/cuentas/{id}/saldo
+  API->>BD: Lectura del saldo de B
+  Note over API,BD: Punto 3. Una caché o réplica de lectura desactualizada devuelve el saldo anterior
+  API-->>APP: 200 OK
+  APP-->>B: Saldo de B

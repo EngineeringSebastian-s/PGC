@@ -1,0 +1,35 @@
+%%{init: {'themeVariables': {'fontSize': '21px'}, 'flowchart': {'nodeSpacing': 22, 'rankSpacing': 38, 'padding': 8}}}%%
+flowchart LR
+  subgraph CLI["Clientes"]
+    direction TB
+    WEB["<b>Aplicación web</b><br/>FUN · ACE · EXP<br/>COM-01"]
+    MOV["<b>Aplicación móvil</b><br/>FUN · ACE · EXP<br/>COM-02"]
+    EMP["<b>Empresas integradoras</b><br/>API pública"]
+  end
+
+  subgraph PY["PagosYa"]
+    direction TB
+    API["<b>Backend · API REST</b><br/>API-01 a 03<br/>NFU-01 · NFU-02<br/>HUM-01 · HUM-02"]
+    BD[("<b>Base de datos</b>")]
+    COLA[["<b>Cola de eventos</b>"]]
+  end
+
+  subgraph EXT["Servicios externos"]
+    direction TB
+    PAS["<b>Pasarela de pagos</b>"]
+    SMS["<b>Proveedor de SMS</b>"]
+    MAIL["<b>Servicio de correo</b>"]
+  end
+
+  WEB -->|"E2E-01"| API
+  MOV -->|"E2E-02"| API
+  EMP -->|"API-01 a 03"| API
+  API -->|"INT-03"| BD
+  API --> COLA
+  API -->|"INT-01 · NFU-03"| PAS
+  COLA -->|"INT-02"| SMS
+  COLA -->|"INT-02"| MAIL
+
+  classDef externo fill:#FFF7ED,stroke:#C55A11,color:#5B2C06
+  class PAS,SMS,MAIL externo
+  style EXT stroke-dasharray: 6 4,stroke:#C55A11,fill:#FFFCF8

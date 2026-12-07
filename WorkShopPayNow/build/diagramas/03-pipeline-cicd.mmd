@@ -1,0 +1,25 @@
+flowchart TB
+  subgraph CI["Integración continua: en cada commit y pull request"]
+    direction LR
+    C1["<b>1. Verificación rápida</b><br/>Análisis estático<br/>Pruebas unitarias<br/>Secretos y dependencias"]
+    C2["<b>2. Build</b><br/>Artefacto inmutable<br/>v2.4.0 + hash del commit"]
+    C3["<b>3. Integración</b><br/>INT · API · contratos<br/>BD en contenedor"]
+    C1 --> C2 --> C3
+  end
+
+  subgraph CD["Entrega continua: en cada versión candidata"]
+    direction LR
+    D1["<b>4. Ambiente QA</b><br/>Humo → regresión E2E<br/>Compatibilidad"]
+    D2["<b>5. Preproducción</b><br/>Rendimiento · seguridad<br/>Aceptación (UAT)"]
+    D3["<b>6. Producción</b><br/>Despliegue canario<br/>Humo · monitoreo"]
+    D4["<b>Rollback</b><br/>Línea base anterior"]
+    D1 --> D2 --> D3
+    D3 -.->|"si falla el humo"| D4
+  end
+
+  CI ==>|"solo si todo pasa"| CD
+
+  classDef rapido fill:#E8F5E9,stroke:#2E7D32,color:#1B4332
+  classDef alerta fill:#FDECEA,stroke:#B42318,color:#7A1E15
+  class C1 rapido
+  class D4 alerta
