@@ -1,5 +1,7 @@
 # Bloque 3. Automatización de CP-05 y CP-08 con Playwright
 
+[← Volver al índice](../README.md)
+
 Proyecto que automatiza dos casos de prueba del bloque 2 sobre la versión normal
 de Toolshop (<https://practicesoftwaretesting.com>). La explicación de cómo
 cumple cada criterio de la rúbrica está en [bloque3.md](bloque3.md).
