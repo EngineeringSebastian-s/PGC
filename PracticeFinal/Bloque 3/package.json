@@ -1,15 +1,23 @@
 {
   "name": "toolshop-playwright",
   "version": "1.0.0",
-  "description": "",
+  "description": "Parcial de QA, bloque 3: automatización de CP-05 y CP-08 sobre Toolshop",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "trace": "playwright show-trace"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.66.0",
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10"
   }
 }
