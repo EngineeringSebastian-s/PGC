@@ -2,7 +2,6 @@
 
 **Parcial de QA: pruebas, casos de prueba y automatización con Playwright**
 Pruebas y Gestión de la Configuración · Politécnico Colombiano Jaime Isaza Cadavid
-Presentado por: Valentina Villada Rendón
 
 ---
 
