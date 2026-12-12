@@ -20,7 +20,9 @@ export default defineConfig({
     reporter: [['list'], ['html', {open: 'never'}]],
     use: {
         baseURL: 'https://practicesoftwaretesting.com',
-        trace: 'on',
+        // Sin el screencast continuo cada trace.zip pasa de 50 MB a unos pocos; las instantáneas del DOM de cada
+        // acción siguen dentro, y la captura y el video quedan aparte.
+        trace: {mode: 'on', screenshots: false},
         screenshot: 'on',
         video: {mode: 'on', size: pantalla},
         launchOptions: {slowMo: Number(process.env.SLOW_MO ?? 300)},
