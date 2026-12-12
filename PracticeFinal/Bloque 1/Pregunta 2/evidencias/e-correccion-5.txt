@@ -1,0 +1,30 @@
+
+Running 4 tests using 4 workers
+
+(node:20144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28260) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+A: creando usuario qa+w0-1797083690332@tienda.com
+A: creando usuario qa+w2-1797083690406@tienda.com
+X (worker 0): cambié la contraseña de qa+w0-1797083690332@tienda.com
+X (worker 2): cambié la contraseña de qa+w2-1797083690406@tienda.com
+A: creando usuario qa+w1-1797083691414@tienda.com
+Y (worker 1): intento login con qa+w1-1797083691414@tienda.com
+B: limpiando usuario qa+w1-1797083691414@tienda.com
+A: creando usuario qa+w3-1797083691879@tienda.com
+  ok 1 tests\concurrencia-aislada.spec.ts:16:1 › Test Y: inicia sesión (1.1s)
+Y (worker 3): intento login con qa+w3-1797083691879@tienda.com
+B: limpiando usuario qa+w3-1797083691879@tienda.com
+  ok 4 tests\concurrencia-aislada.spec.ts:16:1 › Test Y: inicia sesión (1.4s)
+B: limpiando usuario qa+w0-1797083690332@tienda.com
+  ok 2 tests\concurrencia-aislada.spec.ts:6:1 › Test X: cambia la contraseña (4.1s)
+B: limpiando usuario qa+w2-1797083690406@tienda.com
+  ok 3 tests\concurrencia-aislada.spec.ts:6:1 › Test X: cambia la contraseña (4.1s)
+ESTADO FINAL /api/state: {"qa@tienda.com":"Clave123*"}
+
+  4 passed (7.1s)

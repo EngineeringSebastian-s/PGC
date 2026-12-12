@@ -1,0 +1,41 @@
+
+Running 2 tests using 1 worker
+
+(node:27692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+A: creando usuario del worker qa+w0-1797083700957@tienda.com
+test 1 (worker 0): cambié la contraseña de qa+w0-1797083700957@tienda.com
+  ok 1 tests\scope-worker.spec.ts:26:1 › 1: cambia la contraseña (31ms)
+test 2 (worker 0): intento login con qa+w0-1797083700957@tienda.com
+B: limpiando usuario del worker qa+w0-1797083700957@tienda.com
+  x  2 tests\scope-worker.spec.ts:34:1 › 2: inicia sesión después (5.6s)
+ESTADO FINAL /api/state: {"qa@tienda.com":"Clave123*"}
+
+
+  1) tests\scope-worker.spec.ts:34:1 › 2: inicia sesión después ────────────────────────────────────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/inicio/
+    Received string:  "http://localhost:3100/login"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        13 × locator resolved to <html lang="es">…</html>
+           - unexpected value "http://localhost:3100/login"
+
+
+      38 |   await page.getByLabel('Contraseña').fill(user.password);
+      39 |   await page.getByRole('button', { name: 'Ingresar' }).click();
+    > 40 |   await expect(page).toHaveURL(/\/inicio/);
+         |                      ^
+      41 | });
+      42 |
+        at C:\Repos\Universidad\Pruebas y gestion\Final\PGC\PracticeFinal\Bloque 1\Pregunta 2\tests\scope-worker.spec.ts:40:22
+
+    Error Context: test-results\scope-worker-2-inicia-sesión-después\error-context.md
+
+  1 failed
+    tests\scope-worker.spec.ts:34:1 › 2: inicia sesión después ─────────────────────────────────────
+  1 passed (10.9s)

@@ -1,0 +1,82 @@
+
+Running 4 tests using 4 workers
+
+(node:1376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+A: creando usuario
+A: creando usuario
+X (worker 2): cambié la contraseña de qa@tienda.com
+B: limpiando usuario
+  ok 3 tests\concurrencia-original.spec.ts:17:1 › Test X: cambia la contraseña (115ms)
+X (worker 0): cambié la contraseña de qa@tienda.com
+B: limpiando usuario
+  ok 4 tests\concurrencia-original.spec.ts:17:1 › Test X: cambia la contraseña (119ms)
+A: creando usuario
+Y (worker 3): intento login con Clave123*
+A: creando usuario
+Y (worker 1): intento login con Clave123*
+B: limpiando usuario
+B: limpiando usuario
+  x  2 tests\concurrencia-original.spec.ts:25:1 › Test Y: inicia sesión (5.8s)
+  x  1 tests\concurrencia-original.spec.ts:25:1 › Test Y: inicia sesión (5.8s)
+ESTADO FINAL /api/state: {"qa@tienda.com":"NuevaClave456*"}
+
+
+  1) tests\concurrencia-original.spec.ts:25:1 › Test Y: inicia sesión ──────────────────────────────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/inicio/
+    Received string:  "http://localhost:3100/login"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        14 × locator resolved to <html lang="es">…</html>
+           - unexpected value "http://localhost:3100/login"
+
+
+      35 |   await page.getByLabel('Contraseña').fill(user.password);
+      36 |   await page.getByRole('button', { name: 'Ingresar' }).click();
+    > 37 |   await expect(page).toHaveURL(/\/inicio/);
+         |                      ^
+      38 | });
+      39 |
+        at C:\Repos\Universidad\Pruebas y gestion\Final\PGC\PracticeFinal\Bloque 1\Pregunta 2\tests\concurrencia-original.spec.ts:37:22
+
+    Error Context: test-results\concurrencia-original-Test-Y-inicia-sesión\error-context.md
+
+  2) tests\concurrencia-original.spec.ts:25:1 › Test Y: inicia sesión ──────────────────────────────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/inicio/
+    Received string:  "http://localhost:3100/login"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        14 × locator resolved to <html lang="es">…</html>
+           - unexpected value "http://localhost:3100/login"
+
+
+      35 |   await page.getByLabel('Contraseña').fill(user.password);
+      36 |   await page.getByRole('button', { name: 'Ingresar' }).click();
+    > 37 |   await expect(page).toHaveURL(/\/inicio/);
+         |                      ^
+      38 | });
+      39 |
+        at C:\Repos\Universidad\Pruebas y gestion\Final\PGC\PracticeFinal\Bloque 1\Pregunta 2\tests\concurrencia-original.spec.ts:37:22
+
+    Error Context: test-results\concurrencia-original-Test-Y-inicia-sesión-repeat1\error-context.md
+
+  2 failed
+    tests\concurrencia-original.spec.ts:25:1 › Test Y: inicia sesión ───────────────────────────────
+    tests\concurrencia-original.spec.ts:25:1 › Test Y: inicia sesión ───────────────────────────────
+  2 passed (9.6s)

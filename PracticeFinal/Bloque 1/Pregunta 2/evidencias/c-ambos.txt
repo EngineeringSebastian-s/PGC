@@ -1,0 +1,18 @@
+
+Running 2 tests using 1 worker
+
+(node:16404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+C: inicio de test
+E: test catálogo
+D: fin de test
+  ok 1 tests\original.spec.ts:21:1 › ver catálogo (519ms)
+C: inicio de test
+A: creando usuario
+F: test login
+B: limpiando usuario
+D: fin de test
+  ok 2 tests\original.spec.ts:26:1 › iniciar sesión (580ms)
+ESTADO FINAL /api/state: {"qa@tienda.com":"Clave123*"}
+
+  2 passed (3.7s)
