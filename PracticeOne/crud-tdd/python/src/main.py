@@ -24,7 +24,9 @@ def pedir_int(mensaje: str) -> int:
 
 
 def mostrar_vinilo(vinilo) -> None:
-    print(f"  [{vinilo.id}] {vinilo.album} - {vinilo.artista} ({vinilo.anio}) [{vinilo.genero}]")
+    print(
+        f"  [{vinilo.id}] {vinilo.album} - {vinilo.artista} ({vinilo.anio}) [{vinilo.genero}]"
+    )
 
 
 def crear(repositorio: RepositorioVinilos) -> None:
@@ -33,7 +35,9 @@ def crear(repositorio: RepositorioVinilos) -> None:
     anio = pedir_int("Anio: ")
     genero = input("Genero: ")
     try:
-        vinilo = repositorio.crear(album=album, artista=artista, anio=anio, genero=genero)
+        vinilo = repositorio.crear(
+            album=album, artista=artista, anio=anio, genero=genero
+        )
         print("Vinilo creado:")
         mostrar_vinilo(vinilo)
     except ValueError as error:
@@ -66,7 +70,9 @@ def actualizar(repositorio: RepositorioVinilos) -> None:
     anio = int(anio_texto) if anio_texto else None
     genero = input("Nuevo genero: ") or None
     try:
-        vinilo = repositorio.actualizar(id_vinilo, album=album, artista=artista, anio=anio, genero=genero)
+        vinilo = repositorio.actualizar(
+            id_vinilo, album=album, artista=artista, anio=anio, genero=genero
+        )
         print("Vinilo actualizado:")
         mostrar_vinilo(vinilo)
     except (ViniloNoEncontradoError, ValueError) as error:
