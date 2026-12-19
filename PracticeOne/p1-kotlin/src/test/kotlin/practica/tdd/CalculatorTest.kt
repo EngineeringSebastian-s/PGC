@@ -11,7 +11,6 @@ import org.junit.jupiter.params.provider.CsvSource
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class CalculatorTest {
-
     private lateinit var calculator: Calculator
     private var suiteInicializada = false
 
@@ -37,9 +36,10 @@ class CalculatorTest {
 
     @Test
     fun `divide lanza cuando el divisor es cero`() {
-        val exception = assertThrows(ArithmeticException::class.java) {
-            calculator.divide(1, 0)
-        }
+        val exception =
+            assertThrows(ArithmeticException::class.java) {
+                calculator.divide(1, 0)
+            }
         assertEquals("/ by zero", exception.message)
     }
 
@@ -50,7 +50,11 @@ class CalculatorTest {
         "0, 8, 8",
         "-2, 5, 3",
     )
-    fun `suma varios pares`(a: Int, b: Int, expected: Int) {
+    fun `suma varios pares`(
+        a: Int,
+        b: Int,
+        expected: Int,
+    ) {
         assertEquals(expected, calculator.add(a, b))
     }
 }

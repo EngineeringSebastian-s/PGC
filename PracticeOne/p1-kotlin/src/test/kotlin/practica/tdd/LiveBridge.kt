@@ -18,7 +18,7 @@ object LiveBridge {
             "meta",
             """{"jvm":${quote(System.getProperty("java.home"))},"version":${quote(System.getProperty("java.version"))},"step":${
                 quote(step)
-            }}"""
+            }}""",
         )
         if (step.isEmpty()) {
             emit("error", """{"message":${quote("Falta el id del paso")}}""")
@@ -93,11 +93,12 @@ object LiveBridge {
 
             "kotlin-parameterized" -> {
                 val pairs = listOf(Triple(1, 1, 2), Triple(2, 3, 5), Triple(0, 8, 8), Triple(-2, 5, 3))
-                val rows = pairs.joinToString(",") { (a, b, expected) ->
-                    val got = calculator.add(a, b)
-                    line("info", "$a + $b = $got  esperado $expected")
-                    """{"expr":${quote("$a + $b")},"got":$got,"expected":$expected}"""
-                }
+                val rows =
+                    pairs.joinToString(",") { (a, b, expected) ->
+                        val got = calculator.add(a, b)
+                        line("info", "$a + $b = $got  esperado $expected")
+                        """{"expr":${quote("$a + $b")},"got":$got,"expected":$expected}"""
+                    }
                 emit("visual", """{"type":"table","rows":[$rows]}""")
                 runTests("suma varios pares")
             }
@@ -134,7 +135,10 @@ object LiveBridge {
             }
         }
 
-        override fun executionFinished(testIdentifier: TestIdentifier, result: TestExecutionResult) {
+        override fun executionFinished(
+            testIdentifier: TestIdentifier,
+            result: TestExecutionResult,
+        ) {
             if (!testIdentifier.isTest) return
             val status = if (result.status == TestExecutionResult.Status.SUCCESSFUL) "PASSED" else "FAILED"
             val kind = if (status == "PASSED") "pass" else "fail"
@@ -148,11 +152,17 @@ object LiveBridge {
         }
     }
 
-    private fun line(kind: String, text: String) {
+    private fun line(
+        kind: String,
+        text: String,
+    ) {
         emit("line", """{"kind":${quote(kind)},"text":${quote(text)}}""")
     }
 
-    private fun emit(type: String, jsonObject: String) {
+    private fun emit(
+        type: String,
+        jsonObject: String,
+    ) {
         println("::live::{\"type\":${quote(type)},\"payload\":$jsonObject}")
     }
 

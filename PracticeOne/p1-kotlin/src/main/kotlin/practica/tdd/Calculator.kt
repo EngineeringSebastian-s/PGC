@@ -1,9 +1,15 @@
 package practica.tdd
 
 class Calculator {
-    fun add(a: Int, b: Int): Int = a + b
+    fun add(
+        a: Int,
+        b: Int,
+    ): Int = a + b
 
-    fun divide(dividend: Int, divisor: Int): Int {
+    fun divide(
+        dividend: Int,
+        divisor: Int,
+    ): Int {
         if (divisor == 0) {
             throw ArithmeticException("/ by zero")
         }
