@@ -62,7 +62,10 @@ public class CancionRepository : ICancionRepository
 
         if (cancion.DuracionSegundos <= 0)
         {
-            throw new ArgumentException("La duracion en segundos debe ser mayor a cero", nameof(cancion));
+            throw new ArgumentException(
+                "La duracion en segundos debe ser mayor a cero",
+                nameof(cancion)
+            );
         }
     }
 }

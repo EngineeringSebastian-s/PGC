@@ -42,7 +42,8 @@ while (true)
 
 static void MostrarMenu()
 {
-    Console.WriteLine("""
+    Console.WriteLine(
+        """
 
         --- Playlist Manager ---
         1. Crear cancion
@@ -51,12 +52,15 @@ static void MostrarMenu()
         4. Actualizar cancion
         5. Eliminar cancion
         0. Salir
-        """);
+        """
+    );
 }
 
 static void MostrarCancion(Cancion cancion)
 {
-    Console.WriteLine($"  [{cancion.Id}] {cancion.Titulo} - {cancion.Artista} ({cancion.DuracionSegundos}s) [{cancion.Genero}]");
+    Console.WriteLine(
+        $"  [{cancion.Id}] {cancion.Titulo} - {cancion.Artista} ({cancion.DuracionSegundos}s) [{cancion.Genero}]"
+    );
 }
 
 static int PedirEntero(string mensaje)
@@ -85,7 +89,15 @@ static void Crear(ICancionRepository repositorio)
 
     try
     {
-        var cancion = repositorio.Crear(new Cancion { Titulo = titulo, Artista = artista, DuracionSegundos = duracion, Genero = genero });
+        var cancion = repositorio.Crear(
+            new Cancion
+            {
+                Titulo = titulo,
+                Artista = artista,
+                DuracionSegundos = duracion,
+                Genero = genero,
+            }
+        );
         Console.WriteLine("Cancion creada:");
         MostrarCancion(cancion);
     }
@@ -145,7 +157,9 @@ static void Actualizar(ICancionRepository repositorio)
         {
             Titulo = string.IsNullOrWhiteSpace(titulo) ? actual.Titulo : titulo,
             Artista = string.IsNullOrWhiteSpace(artista) ? actual.Artista : artista,
-            DuracionSegundos = string.IsNullOrWhiteSpace(duracionTexto) ? actual.DuracionSegundos : int.Parse(duracionTexto),
+            DuracionSegundos = string.IsNullOrWhiteSpace(duracionTexto)
+                ? actual.DuracionSegundos
+                : int.Parse(duracionTexto),
             Genero = string.IsNullOrWhiteSpace(genero) ? actual.Genero : genero,
         };
 
