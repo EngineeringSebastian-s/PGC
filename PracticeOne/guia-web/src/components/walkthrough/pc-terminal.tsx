@@ -4,7 +4,7 @@ type Props = {
     playing: boolean;
 };
 
-export function PcTerminal({lines, engine, playing}: Props) {
+export function PcTerminal({ lines, engine, playing }: Props) {
     const badge = engine === "pc" ? "JVM" : "respaldo";
 
     return (
@@ -16,8 +16,8 @@ export function PcTerminal({lines, engine, playing}: Props) {
                 </p>
             </div>
             <pre className="max-h-56 overflow-auto px-4 py-3 font-mono text-xs leading-5">
-        {lines.length === 0 ? "Esperando a Gradle…" : lines.join("\n")}
-      </pre>
+                {lines.length === 0 ? "Esperando a Gradle…" : lines.join("\n")}
+            </pre>
         </div>
     );
 }

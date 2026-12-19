@@ -1,5 +1,5 @@
-import {Calculator} from "@/lib/replica";
-import type {Step} from "@/lib/walkthrough-types";
+import { Calculator } from "@/lib/replica";
+import type { Step } from "@/lib/walkthrough-types";
 
 const calculator = new Calculator();
 
@@ -16,14 +16,23 @@ void addition() {
   Calculator calculator = new Calculator();
   assertEquals(2, calculator.add(1, 1));
 }`,
-        captions: ["JUnit encuentra @Test", "Ejecuta addition()", "Entra en el reporte"],
+        captions: [
+            "JUnit encuentra @Test",
+            "Ejecuta addition()",
+            "Entra en el reporte",
+        ],
         run: () => ({
             lines: [
-                {text: "descubierto: addition()", kind: "info"},
-                {text: "add(1, 1) = " + calculator.add(1, 1), kind: "info"},
-                {text: "addition  PASSED", kind: "pass"},
+                { text: "descubierto: addition()", kind: "info" },
+                { text: "add(1, 1) = " + calculator.add(1, 1), kind: "info" },
+                { text: "addition  PASSED", kind: "pass" },
             ],
-            visual: {type: "sum", left: 1, right: 1, result: calculator.add(1, 1)},
+            visual: {
+                type: "sum",
+                left: 1,
+                right: 1,
+                result: calculator.add(1, 1),
+            },
         }),
     },
     {
@@ -35,16 +44,23 @@ void addition() {
         why: "Self-validating: no tienes que leer la consola a mano para saber si está bien.",
         code: `assertEquals(2, calculator.add(1, 1));
 // esperado 2, obtenido add(1, 1)`,
-        captions: ["Fija el esperado: 2", "Obtiene add(1, 1)", "Compara los dos valores"],
+        captions: [
+            "Fija el esperado: 2",
+            "Obtiene add(1, 1)",
+            "Compara los dos valores",
+        ],
         run: () => {
             const actual = calculator.add(1, 1);
             return {
                 lines: [
-                    {text: "esperado = 2", kind: "info"},
-                    {text: "obtenido = " + actual, kind: "info"},
-                    {text: "assertEquals(2, " + actual + ")  PASSED", kind: "pass"},
+                    { text: "esperado = 2", kind: "info" },
+                    { text: "obtenido = " + actual, kind: "info" },
+                    {
+                        text: "assertEquals(2, " + actual + ")  PASSED",
+                        kind: "pass",
+                    },
                 ],
-                visual: {type: "assert", expected: 2, actual},
+                visual: { type: "assert", expected: 2, actual },
             };
         },
     },
@@ -64,21 +80,31 @@ void setUp() {
 
 @Test void addition() { ... }
 @Test void divideThrows...() { ... }`,
-        captions: ["Empieza addition", "setUp crea Calculator", "Empieza el siguiente test: otro setUp"],
+        captions: [
+            "Empieza addition",
+            "setUp crea Calculator",
+            "Empieza el siguiente test: otro setUp",
+        ],
         run: () => ({
             lines: [
-                {text: "@BeforeEach setUp → new Calculator()  (test addition)", kind: "info"},
-                {text: "addition  PASSED", kind: "pass"},
-                {text: "@BeforeEach setUp → new Calculator()  (test divide)", kind: "info"},
-                {text: "divideThrows  PASSED", kind: "pass"},
+                {
+                    text: "@BeforeEach setUp → new Calculator()  (test addition)",
+                    kind: "info",
+                },
+                { text: "addition  PASSED", kind: "pass" },
+                {
+                    text: "@BeforeEach setUp → new Calculator()  (test divide)",
+                    kind: "info",
+                },
+                { text: "divideThrows  PASSED", kind: "pass" },
             ],
             visual: {
                 type: "timeline",
                 events: [
-                    {label: "setUp", detail: "Calculator #1"},
-                    {label: "addition", detail: "usa #1"},
-                    {label: "setUp", detail: "Calculator #2"},
-                    {label: "divideThrows", detail: "usa #2, no #1"},
+                    { label: "setUp", detail: "Calculator #1" },
+                    { label: "addition", detail: "usa #1" },
+                    { label: "setUp", detail: "Calculator #2" },
+                    { label: "divideThrows", detail: "usa #2, no #1" },
                 ],
             },
         }),
@@ -100,20 +126,24 @@ void setUp() {
 void addSeveralPairs(int a, int b, int expected) {
   assertEquals(expected, calculator.add(a, b));
 }`,
-        captions: ["Lee la fila del CSV", "Llama add(a, b)", "assertEquals con expected"],
+        captions: [
+            "Lee la fila del CSV",
+            "Llama add(a, b)",
+            "assertEquals con expected",
+        ],
         run: () => {
             const rows = [
-                {expr: "1 + 1", got: calculator.add(1, 1), expected: 2},
-                {expr: "2 + 3", got: calculator.add(2, 3), expected: 5},
-                {expr: "0 + 8", got: calculator.add(0, 8), expected: 8},
-                {expr: "-2 + 5", got: calculator.add(-2, 5), expected: 3},
+                { expr: "1 + 1", got: calculator.add(1, 1), expected: 2 },
+                { expr: "2 + 3", got: calculator.add(2, 3), expected: 5 },
+                { expr: "0 + 8", got: calculator.add(0, 8), expected: 8 },
+                { expr: "-2 + 5", got: calculator.add(-2, 5), expected: 3 },
             ];
             return {
                 lines: rows.map((row) => ({
                     text: `${row.expr} = ${row.got}  esperado ${row.expected}  PASSED`,
                     kind: "pass" as const,
                 })),
-                visual: {type: "table", rows},
+                visual: { type: "table", rows },
             };
         },
     },
@@ -131,14 +161,31 @@ void divideThrowsWhenDivisorIsZero() {
       () -> calculator.divide(1, 0));
   assertEquals("/ by zero", e.getMessage());
 }`,
-        captions: ["Llama divide(1, 0)", "Captura ArithmeticException", "Comprueba el mensaje"],
+        captions: [
+            "Llama divide(1, 0)",
+            "Captura ArithmeticException",
+            "Comprueba el mensaje",
+        ],
         run: () => ({
             lines: [
-                {text: "divide(1, 0) lanza ArithmeticException: / by zero", kind: "fail"},
-                {text: "assertThrows(ArithmeticException)  PASSED", kind: "pass"},
-                {text: 'assertEquals("/ by zero", mensaje)  PASSED', kind: "pass"},
+                {
+                    text: "divide(1, 0) lanza ArithmeticException: / by zero",
+                    kind: "fail",
+                },
+                {
+                    text: "assertThrows(ArithmeticException)  PASSED",
+                    kind: "pass",
+                },
+                {
+                    text: 'assertEquals("/ by zero", mensaje)  PASSED',
+                    kind: "pass",
+                },
             ],
-            visual: {type: "throws", name: "ArithmeticException", message: "/ by zero"},
+            visual: {
+                type: "throws",
+                name: "ArithmeticException",
+                message: "/ by zero",
+            },
         }),
     },
 ];

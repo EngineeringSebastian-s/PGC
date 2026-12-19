@@ -61,8 +61,7 @@ export class Parseador {
 }
 
 export class EcuacionPrimerGrado {
-    constructor(private parseador: Parseador = new Parseador()) {
-    }
+    constructor(private parseador: Parseador = new Parseador()) {}
 
     obtenerResultado(ecuacion: string): number {
         const parte1 = this.parseador.obtenerParte1(ecuacion);

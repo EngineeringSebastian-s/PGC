@@ -1,4 +1,4 @@
-import {defineConfig} from '@playwright/test';
+import { defineConfig } from "@playwright/test";
 
 /**
  * Práctica 1: Toolshop (practicesoftwaretesting.com), SIN login.
@@ -6,33 +6,33 @@ import {defineConfig} from '@playwright/test';
  * El login (SauceDemo, .env y auth.setup.ts) vive en PracticeTwoPlaywright.
  */
 export default defineConfig({
-    testDir: './e2e',
+    testDir: "./e2e",
     fullyParallel: false,
     retries: 0,
     workers: 7,
     timeout: 20_000,
-    reporter: 'html',
+    reporter: "html",
     use: {
-        baseURL: 'https://practicesoftwaretesting.com/',
-        trace: 'on-first-retry',
-        screenshot: 'only-on-failure',
-        locale: 'en-ES',
-        testIdAttribute: 'data-test',
-        video: 'retain-on-failure',
+        baseURL: "https://practicesoftwaretesting.com/",
+        trace: "on-first-retry",
+        screenshot: "only-on-failure",
+        locale: "en-ES",
+        testIdAttribute: "data-test",
+        video: "retain-on-failure",
     },
 
     projects: [
         {
-            name: 'chromium',
+            name: "chromium",
             use: {
-                channel: 'chromium',
+                channel: "chromium",
                 viewport: null,
                 launchOptions: {
                     // --start-maximized solo aplica con ventana (--headed). Sin ventana (headless), viewport: null
                     // deja una ventana angosta y Toolshop esconde el carrito tras el menú hamburguesa:
                     // --window-size fija un escritorio de 1920x1080 en los dos modos.
-                    args: ['--start-maximized', '--window-size=1920,1080'],
-                }
+                    args: ["--start-maximized", "--window-size=1920,1080"],
+                },
             },
         },
     ],

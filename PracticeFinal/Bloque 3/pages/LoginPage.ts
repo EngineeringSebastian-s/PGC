@@ -1,4 +1,4 @@
-import type {Locator, Page} from '@playwright/test';
+import type { Locator, Page } from "@playwright/test";
 
 export class LoginPage {
     readonly correo: Locator;
@@ -9,17 +9,17 @@ export class LoginPage {
     readonly registrarse: Locator;
 
     constructor(private readonly page: Page) {
-        this.correo = page.getByTestId('email');
-        this.clave = page.getByTestId('password');
-        this.ingresar = page.getByTestId('login-submit');
-        this.error = page.getByTestId('login-error');
-        this.tituloCuenta = page.getByTestId('page-title');
-        this.registrarse = page.getByTestId('register-link');
+        this.correo = page.getByTestId("email");
+        this.clave = page.getByTestId("password");
+        this.ingresar = page.getByTestId("login-submit");
+        this.error = page.getByTestId("login-error");
+        this.tituloCuenta = page.getByTestId("page-title");
+        this.registrarse = page.getByTestId("register-link");
     }
 
     async abrir() {
-        await this.page.goto('/');
-        await this.page.getByTestId('nav-sign-in').click();
+        await this.page.goto("/");
+        await this.page.getByTestId("nav-sign-in").click();
     }
 
     async iniciarSesion(correo: string, clave: string) {

@@ -1,24 +1,24 @@
-import {useState} from 'react'
+import { useState } from "react";
 
 interface FormularioPlantaProps {
-    onCrear: (nombre: string, tipo: string) => void
+    onCrear: (nombre: string, tipo: string) => void;
 }
 
-export function FormularioPlanta({onCrear}: FormularioPlantaProps) {
-    const [nombre, setNombre] = useState('')
-    const [tipo, setTipo] = useState('')
-    const [error, setError] = useState('')
+export function FormularioPlanta({ onCrear }: FormularioPlantaProps) {
+    const [nombre, setNombre] = useState("");
+    const [tipo, setTipo] = useState("");
+    const [error, setError] = useState("");
 
     function manejarEnvio(evento: React.FormEvent) {
-        evento.preventDefault()
+        evento.preventDefault();
 
         if (!nombre) {
-            setError('El nombre no puede ser vacio')
-            return
+            setError("El nombre no puede ser vacio");
+            return;
         }
 
-        setError('')
-        onCrear(nombre, tipo)
+        setError("");
+        onCrear(nombre, tipo);
     }
 
     return (
@@ -47,5 +47,5 @@ export function FormularioPlanta({onCrear}: FormularioPlantaProps) {
 
             {error && <span className="formulario-planta__error">{error}</span>}
         </form>
-    )
+    );
 }

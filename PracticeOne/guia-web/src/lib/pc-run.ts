@@ -1,4 +1,4 @@
-import type {OutputLine, Visual} from "@/lib/walkthrough-types";
+import type { OutputLine, Visual } from "@/lib/walkthrough-types";
 
 export type PcEvent = {
     type: string;
@@ -10,7 +10,9 @@ export function kindFrom(value: unknown): OutputLine["kind"] {
     return "info";
 }
 
-export function visualFrom(payload: Record<string, unknown> | undefined): Visual | null {
+export function visualFrom(
+    payload: Record<string, unknown> | undefined,
+): Visual | null {
     if (!payload || typeof payload.type !== "string") return null;
     return payload as unknown as Visual;
 }
@@ -20,10 +22,13 @@ export async function consumePcRun(
     signal: AbortSignal,
     onEvent: (event: PcEvent) => void,
 ): Promise<number> {
-    const response = await fetch(`/api/pc-run?step=${encodeURIComponent(stepId)}`, {
-        signal,
-        cache: "no-store",
-    });
+    const response = await fetch(
+        `/api/pc-run?step=${encodeURIComponent(stepId)}`,
+        {
+            signal,
+            cache: "no-store",
+        },
+    );
     if (!response.ok || !response.body) {
         const body = await response.text().catch(() => "");
         throw new Error(body || `HTTP ${response.status}`);
@@ -35,9 +40,9 @@ export async function consumePcRun(
     let exitCode = 1;
 
     while (true) {
-        const {done, value} = await reader.read();
+        const { done, value } = await reader.read();
         if (done) break;
-        buffer += decoder.decode(value, {stream: true});
+        buffer += decoder.decode(value, { stream: true });
         const chunks = buffer.split("\n\n");
         buffer = chunks.pop() ?? "";
         for (const chunk of chunks) {

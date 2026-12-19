@@ -1,16 +1,16 @@
 "use client";
 
-import {useEffect} from "react";
-import type {Step} from "@/lib/walkthrough";
-import {StepNav} from "./step-nav";
-import {Stage} from "./stage";
-import {useWalkthrough} from "./use-walkthrough";
+import { useEffect } from "react";
+import type { Step } from "@/lib/walkthrough";
+import { StepNav } from "./step-nav";
+import { Stage } from "./stage";
+import { useWalkthrough } from "./use-walkthrough";
 
 type Props = {
     steps: Step[];
 };
 
-export function Walkthrough({steps}: Props) {
+export function Walkthrough({ steps }: Props) {
     const {
         index,
         step,
@@ -46,7 +46,7 @@ export function Walkthrough({steps}: Props) {
 
     return (
         <div className="grid gap-8 lg:grid-cols-[240px_1fr]">
-            <StepNav steps={track} index={index} onSelect={goTo}/>
+            <StepNav steps={track} index={index} onSelect={goTo} />
             <Stage
                 step={step}
                 index={index}

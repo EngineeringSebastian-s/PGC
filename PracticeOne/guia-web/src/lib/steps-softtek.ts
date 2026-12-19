@@ -1,5 +1,10 @@
-import {captura, EcuacionPrimerGrado, Parseador, ParseadorStub,} from "@/lib/replica";
-import type {Step} from "@/lib/walkthrough-types";
+import {
+    captura,
+    EcuacionPrimerGrado,
+    Parseador,
+    ParseadorStub,
+} from "@/lib/replica";
+import type { Step } from "@/lib/walkthrough-types";
 
 const parseador = new Parseador();
 const ecuacion = new EcuacionPrimerGrado();
@@ -10,7 +15,7 @@ export const SOFTTEK_STEPS: Step[] = [
         group: "softtek",
         method: "obtenerParte1",
         title: "a: el coeficiente de x",
-        say: "De \"2x - 1 = 0\" saca el 2. No calcula x. SUT = Parseador.",
+        say: 'De "2x - 1 = 0" saca el 2. No calcula x. SUT = Parseador.',
         why: "parte1 es a en ax + b = c. Si esto falla, la fórmula arranca mal.",
         code: `@Test
 void obtenerParte1Unidades() {
@@ -19,8 +24,13 @@ void obtenerParte1Unidades() {
         captions: ["Lee 2x - 1 = 0", "Corta la x", "Devuelve 2"],
         run: () => ({
             lines: [
-                {text: 'obtenerParte1("2x - 1 = 0") = ' + parseador.obtenerParte1("2x - 1 = 0"), kind: "info"},
-                {text: "assertEquals(2, 2)  PASSED", kind: "pass"},
+                {
+                    text:
+                        'obtenerParte1("2x - 1 = 0") = ' +
+                        parseador.obtenerParte1("2x - 1 = 0"),
+                    kind: "info",
+                },
+                { text: "assertEquals(2, 2)  PASSED", kind: "pass" },
             ],
             visual: {
                 type: "split",
@@ -45,9 +55,19 @@ assertEquals(-1, parseador.obtenerParte2("2x - 1 = 0"));`,
         captions: ["Detecta + o −", "Lee el número", "Aplica el signo a b"],
         run: () => ({
             lines: [
-                {text: '"2x + 1 = 0"  b = ' + parseador.obtenerParte2("2x + 1 = 0"), kind: "info"},
-                {text: '"2x - 1 = 0"  b = ' + parseador.obtenerParte2("2x - 1 = 0"), kind: "info"},
-                {text: "ambos asserts  PASSED", kind: "pass"},
+                {
+                    text:
+                        '"2x + 1 = 0"  b = ' +
+                        parseador.obtenerParte2("2x + 1 = 0"),
+                    kind: "info",
+                },
+                {
+                    text:
+                        '"2x - 1 = 0"  b = ' +
+                        parseador.obtenerParte2("2x - 1 = 0"),
+                    kind: "info",
+                },
+                { text: "ambos asserts  PASSED", kind: "pass" },
             ],
             visual: {
                 type: "split",
@@ -69,12 +89,26 @@ assertEquals(-1, parseador.obtenerParte2("2x - 1 = 0"));`,
         why: "Con ese carácter se parte la izquierda de la ecuación.",
         code: `assertEquals("+", parseador.obtenerOperador("2x + 1 = 0"));
 assertEquals("-", parseador.obtenerOperador("2x - 1 = 0"));`,
-        captions: ["Busca + en la cadena", "Si no, busca −", "Devuelve el símbolo"],
+        captions: [
+            "Busca + en la cadena",
+            "Si no, busca −",
+            "Devuelve el símbolo",
+        ],
         run: () => ({
             lines: [
-                {text: '"2x + 1 = 0"  op = ' + parseador.obtenerOperador("2x + 1 = 0"), kind: "info"},
-                {text: '"2x - 1 = 0"  op = ' + parseador.obtenerOperador("2x - 1 = 0"), kind: "info"},
-                {text: "assertEquals  PASSED", kind: "pass"},
+                {
+                    text:
+                        '"2x + 1 = 0"  op = ' +
+                        parseador.obtenerOperador("2x + 1 = 0"),
+                    kind: "info",
+                },
+                {
+                    text:
+                        '"2x - 1 = 0"  op = ' +
+                        parseador.obtenerOperador("2x - 1 = 0"),
+                    kind: "info",
+                },
+                { text: "assertEquals  PASSED", kind: "pass" },
             ],
             visual: {
                 type: "split",
@@ -101,9 +135,19 @@ void obtenerParte3Positivo() {
         captions: ["Parte por =", "Lee la derecha", "Devuelve c"],
         run: () => ({
             lines: [
-                {text: 'obtenerParte3("2x + 1 = 3") = ' + parseador.obtenerParte3("2x + 1 = 3"), kind: "info"},
-                {text: 'obtenerParte3("2x + 1 = 10") = ' + parseador.obtenerParte3("2x + 1 = 10"), kind: "info"},
-                {text: "assertEquals  PASSED", kind: "pass"},
+                {
+                    text:
+                        'obtenerParte3("2x + 1 = 3") = ' +
+                        parseador.obtenerParte3("2x + 1 = 3"),
+                    kind: "info",
+                },
+                {
+                    text:
+                        'obtenerParte3("2x + 1 = 10") = ' +
+                        parseador.obtenerParte3("2x + 1 = 10"),
+                    kind: "info",
+                },
+                { text: "assertEquals  PASSED", kind: "pass" },
             ],
             visual: {
                 type: "split",
@@ -128,8 +172,11 @@ void obtenerParte3Positivo() {
         captions: ["Pasa 2x + 1", "No hay =", "El test espera la excepción"],
         run: () => ({
             lines: [
-                {text: captura(() => parseador.obtenerParte1("2x + 1")), kind: "fail"},
-                {text: "assertThrows  PASSED", kind: "pass"},
+                {
+                    text: captura(() => parseador.obtenerParte1("2x + 1")),
+                    kind: "fail",
+                },
+                { text: "assertThrows  PASSED", kind: "pass" },
             ],
             visual: {
                 type: "throws",
@@ -154,10 +201,20 @@ void solucionaEcuacionConMenos() {
             const x = ecuacion.obtenerResultado("2x - 1 = 0");
             return {
                 lines: [
-                    {text: '"2x - 1 = 0"  x = ' + x, kind: "info"},
-                    {text: "assertEquals(0.5, " + x + ")  PASSED", kind: "pass"},
+                    { text: '"2x - 1 = 0"  x = ' + x, kind: "info" },
+                    {
+                        text: "assertEquals(0.5, " + x + ")  PASSED",
+                        kind: "pass",
+                    },
                 ],
-                visual: {type: "formula", equation: "2x - 1 = 0", a: 2, b: -1, c: 0, x},
+                visual: {
+                    type: "formula",
+                    equation: "2x - 1 = 0",
+                    a: 2,
+                    b: -1,
+                    c: 0,
+                    x,
+                },
             };
         },
     },
@@ -177,10 +234,20 @@ void solucionaEcuacionConMas() {
             const x = ecuacion.obtenerResultado("2x + 1 = 0");
             return {
                 lines: [
-                    {text: '"2x + 1 = 0"  x = ' + x, kind: "info"},
-                    {text: "assertEquals(-0.5, " + x + ")  PASSED", kind: "pass"},
+                    { text: '"2x + 1 = 0"  x = ' + x, kind: "info" },
+                    {
+                        text: "assertEquals(-0.5, " + x + ")  PASSED",
+                        kind: "pass",
+                    },
                 ],
-                visual: {type: "formula", equation: "2x + 1 = 0", a: 2, b: 1, c: 0, x},
+                visual: {
+                    type: "formula",
+                    equation: "2x + 1 = 0",
+                    a: 2,
+                    b: 1,
+                    c: 0,
+                    x,
+                },
             };
         },
     },
@@ -200,10 +267,20 @@ void solucionaEcuacionConParte3Mayor0() {
             const x = ecuacion.obtenerResultado("2x + 1 = 10");
             return {
                 lines: [
-                    {text: '"2x + 1 = 10"  x = ' + x, kind: "info"},
-                    {text: "assertEquals(4.5, " + x + ")  PASSED", kind: "pass"},
+                    { text: '"2x + 1 = 10"  x = ' + x, kind: "info" },
+                    {
+                        text: "assertEquals(4.5, " + x + ")  PASSED",
+                        kind: "pass",
+                    },
                 ],
-                visual: {type: "formula", equation: "2x + 1 = 10", a: 2, b: 1, c: 10, x},
+                visual: {
+                    type: "formula",
+                    equation: "2x + 1 = 10",
+                    a: 2,
+                    b: 1,
+                    c: 10,
+                    x,
+                },
             };
         },
     },
@@ -219,8 +296,13 @@ void solucionaEcuacionConParte3Mayor0() {
         captions: ["Parsea a = 0", "Rechaza", "assertThrows PASSED"],
         run: () => ({
             lines: [
-                {text: captura(() => ecuacion.obtenerResultado("0x + 1 = 3")), kind: "fail"},
-                {text: "assertThrows  PASSED", kind: "pass"},
+                {
+                    text: captura(() =>
+                        ecuacion.obtenerResultado("0x + 1 = 3"),
+                    ),
+                    kind: "fail",
+                },
+                { text: "assertThrows  PASSED", kind: "pass" },
             ],
             visual: {
                 type: "throws",
@@ -250,11 +332,14 @@ assertEquals(0.5, ecuacion.obtenerResultado(eq));`,
             const x = sut.obtenerResultado("2x - 1 = 0");
             return {
                 lines: [
-                    {text: "stub a=2, b=-1, c=0 (sin parsear)", kind: "info"},
-                    {text: "x = " + x, kind: "info"},
-                    {text: "assertEquals(0.5, " + x + ")  PASSED", kind: "pass"},
+                    { text: "stub a=2, b=-1, c=0 (sin parsear)", kind: "info" },
+                    { text: "x = " + x, kind: "info" },
+                    {
+                        text: "assertEquals(0.5, " + x + ")  PASSED",
+                        kind: "pass",
+                    },
                 ],
-                visual: {type: "mock", a: 2, b: -1, c: 0, x},
+                visual: { type: "mock", a: 2, b: -1, c: 0, x },
             };
         },
     },
@@ -270,14 +355,18 @@ void setUp() { calculator = new Calculator(); }
 
 assertEquals(2, calculator.add(1, 1));
 // Fast, Repeatable, Self-validating`,
-        captions: ["Cada test arranca limpio", "1+1 siempre es 2", "El assert decide"],
+        captions: [
+            "Cada test arranca limpio",
+            "1+1 siempre es 2",
+            "El assert decide",
+        ],
         run: () => ({
             lines: [
-                {text: "Isolated: dos Calculator distintos", kind: "info"},
-                {text: "Repeatable: 1+1 = 2", kind: "info"},
-                {text: "Self-validating  PASSED", kind: "pass"},
+                { text: "Isolated: dos Calculator distintos", kind: "info" },
+                { text: "Repeatable: 1+1 = 2", kind: "info" },
+                { text: "Self-validating  PASSED", kind: "pass" },
             ],
-            visual: {type: "first"},
+            visual: { type: "first" },
         }),
     },
 ];

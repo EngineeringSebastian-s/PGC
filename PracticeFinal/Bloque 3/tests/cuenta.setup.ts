@@ -1,10 +1,10 @@
 // Importa de @playwright/test y no de fixtures/base: el fixture de sesión necesita que la cuenta ya exista.
-import {test as setup, expect} from '@playwright/test';
-import {usuarioDelEnv} from '../fixtures/usuario';
-import {LoginPage} from '../pages/LoginPage';
-import {RegistroPage} from '../pages/RegistroPage';
+import { test as setup, expect } from "@playwright/test";
+import { usuarioDelEnv } from "../fixtures/usuario";
+import { LoginPage } from "../pages/LoginPage";
+import { RegistroPage } from "../pages/RegistroPage";
 
-setup('Dejar lista la cuenta de prueba del .env', async ({page}) => {
+setup("Dejar lista la cuenta de prueba del .env", async ({ page }) => {
     const usuario = usuarioDelEnv();
     const login = new LoginPage(page);
     const registro = new RegistroPage(page);
@@ -14,7 +14,12 @@ setup('Dejar lista la cuenta de prueba del .env', async ({page}) => {
     await expect(login.tituloCuenta.or(login.error)).toBeVisible();
 
     if (await login.tituloCuenta.isVisible()) {
-        setup.info().annotations.push({type: 'cuenta', description: 'La cuenta ya existía: no se registró de nuevo.'});
+        setup
+            .info()
+            .annotations.push({
+                type: "cuenta",
+                description: "La cuenta ya existía: no se registró de nuevo.",
+            });
         return;
     }
 
@@ -22,6 +27,11 @@ setup('Dejar lista la cuenta de prueba del .env', async ({page}) => {
     await registro.crearCuenta(usuario);
     await expect(login.ingresar.or(registro.correoYaRegistrado)).toBeVisible();
     await login.iniciarSesion(usuario.correo, usuario.clave);
-    await expect(login.tituloCuenta).toHaveText('My account');
-    setup.info().annotations.push({type: 'cuenta', description: 'Cuenta creada con los datos del .env.'});
+    await expect(login.tituloCuenta).toHaveText("My account");
+    setup
+        .info()
+        .annotations.push({
+            type: "cuenta",
+            description: "Cuenta creada con los datos del .env.",
+        });
 });

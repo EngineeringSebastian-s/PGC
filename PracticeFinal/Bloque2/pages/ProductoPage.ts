@@ -1,4 +1,4 @@
-import type {Locator, Page} from '@playwright/test';
+import type { Locator, Page } from "@playwright/test";
 
 export class ProductoPage {
     readonly nombre: Locator;
@@ -12,15 +12,17 @@ export class ProductoPage {
     readonly tituloRelacionados: Locator;
 
     constructor(page: Page) {
-        this.nombre = page.getByTestId('product-name');
-        this.cantidad = page.getByTestId('quantity');
-        this.aumentar = page.getByTestId('increase-quantity');
-        this.disminuir = page.getByTestId('decrease-quantity');
-        this.agregar = page.getByTestId('add-to-cart');
-        this.favoritos = page.getByTestId('add-to-favorites');
-        this.agotado = page.getByTestId('out-of-stock');
-        this.avisos = page.getByRole('alert');
-        this.tituloRelacionados = page.getByRole('heading').filter({hasText: /products\s*$/});
+        this.nombre = page.getByTestId("product-name");
+        this.cantidad = page.getByTestId("quantity");
+        this.aumentar = page.getByTestId("increase-quantity");
+        this.disminuir = page.getByTestId("decrease-quantity");
+        this.agregar = page.getByTestId("add-to-cart");
+        this.favoritos = page.getByTestId("add-to-favorites");
+        this.agotado = page.getByTestId("out-of-stock");
+        this.avisos = page.getByRole("alert");
+        this.tituloRelacionados = page
+            .getByRole("heading")
+            .filter({ hasText: /products\s*$/ });
     }
 
     async aumentarCantidad(veces: number) {
@@ -48,7 +50,10 @@ export class ProductoPage {
         const favoritos = await this.favoritos.boundingBox();
         if (!agregar || !favoritos) return 0;
         const izquierda = Math.max(agregar.x, favoritos.x);
-        const derecha = Math.min(agregar.x + agregar.width, favoritos.x + favoritos.width);
+        const derecha = Math.min(
+            agregar.x + agregar.width,
+            favoritos.x + favoritos.width,
+        );
         return Math.max(0, Math.round(derecha - izquierda));
     }
 }

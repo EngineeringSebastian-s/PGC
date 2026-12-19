@@ -1,5 +1,5 @@
-import {Calculator, captura} from "@/lib/replica";
-import type {Step} from "@/lib/walkthrough-types";
+import { Calculator, captura } from "@/lib/replica";
+import type { Step } from "@/lib/walkthrough-types";
 
 const calculator = new Calculator();
 
@@ -16,12 +16,16 @@ fun \`suma 1 + 1\`() {
   val calculator = Calculator()
   assertEquals(2, calculator.add(1, 1))
 }`,
-        captions: ["Compila el nombre entre backticks", "Ejecuta el test", "El reporte muestra la frase"],
+        captions: [
+            "Compila el nombre entre backticks",
+            "Ejecuta el test",
+            "El reporte muestra la frase",
+        ],
         run: () => ({
             lines: [
-                {text: "método: fun `suma 1 + 1`()", kind: "info"},
-                {text: "add(1, 1) = " + calculator.add(1, 1), kind: "info"},
-                {text: "reporte: suma 1 + 1  PASSED", kind: "pass"},
+                { text: "método: fun `suma 1 + 1`()", kind: "info" },
+                { text: "add(1, 1) = " + calculator.add(1, 1), kind: "info" },
+                { text: "reporte: suma 1 + 1  PASSED", kind: "pass" },
             ],
             visual: {
                 type: "kotlinName",
@@ -49,20 +53,30 @@ class CalculatorTest {
     assertEquals(true, suiteInicializada)
   }
 }`,
-        captions: ["Crea la clase una vez", "@BeforeAll marca suiteInicializada", "El test lee true"],
+        captions: [
+            "Crea la clase una vez",
+            "@BeforeAll marca suiteInicializada",
+            "El test lee true",
+        ],
         run: () => ({
             lines: [
-                {text: "new CalculatorTest()  (una sola vez)", kind: "info"},
-                {text: "@BeforeAll crearSuite → suiteInicializada = true", kind: "info"},
-                {text: "assertEquals(true, true)  PASSED", kind: "pass"},
+                { text: "new CalculatorTest()  (una sola vez)", kind: "info" },
+                {
+                    text: "@BeforeAll crearSuite → suiteInicializada = true",
+                    kind: "info",
+                },
+                { text: "assertEquals(true, true)  PASSED", kind: "pass" },
             ],
             visual: {
                 type: "timeline",
                 events: [
-                    {label: "PER_CLASS", detail: "1 instancia"},
-                    {label: "@BeforeAll", detail: "suiteInicializada = true"},
-                    {label: "@BeforeEach", detail: "Calculator nuevo"},
-                    {label: "test", detail: "lee true, no vuelve a crear la clase"},
+                    { label: "PER_CLASS", detail: "1 instancia" },
+                    { label: "@BeforeAll", detail: "suiteInicializada = true" },
+                    { label: "@BeforeEach", detail: "Calculator nuevo" },
+                    {
+                        label: "test",
+                        detail: "lee true, no vuelve a crear la clase",
+                    },
                 ],
             },
         }),
@@ -83,19 +97,23 @@ fun setUp() {
 fun \`suma 1 + 1\`() {
   assertEquals(2, calculator.add(1, 1))
 }`,
-        captions: ["La clase ya existe", "setUp crea Calculator", "El test usa esa instancia"],
+        captions: [
+            "La clase ya existe",
+            "setUp crea Calculator",
+            "El test usa esa instancia",
+        ],
         run: () => ({
             lines: [
-                {text: "misma CalculatorTest (PER_CLASS)", kind: "info"},
-                {text: "@BeforeEach → Calculator()", kind: "info"},
-                {text: "suma 1 + 1  PASSED", kind: "pass"},
+                { text: "misma CalculatorTest (PER_CLASS)", kind: "info" },
+                { text: "@BeforeEach → Calculator()", kind: "info" },
+                { text: "suma 1 + 1  PASSED", kind: "pass" },
             ],
             visual: {
                 type: "timeline",
                 events: [
-                    {label: "clase", detail: "se reutiliza"},
-                    {label: "setUp", detail: "Calculator nuevo"},
-                    {label: "suma 1 + 1", detail: "add → 2"},
+                    { label: "clase", detail: "se reutiliza" },
+                    { label: "setUp", detail: "Calculator nuevo" },
+                    { label: "suma 1 + 1", detail: "add → 2" },
                 ],
             },
         }),
@@ -114,13 +132,24 @@ fun \`divide lanza cuando el divisor es cero\`() {
   }
   assertEquals("/ by zero", exception.message)
 }`,
-        captions: ["Llama divide(1, 0)", "assertThrows captura", "Lee exception.message"],
+        captions: [
+            "Llama divide(1, 0)",
+            "assertThrows captura",
+            "Lee exception.message",
+        ],
         run: () => ({
             lines: [
-                {text: captura(() => calculator.divide(1, 0)), kind: "fail"},
-                {text: "assertThrows(ArithmeticException)  PASSED", kind: "pass"},
+                { text: captura(() => calculator.divide(1, 0)), kind: "fail" },
+                {
+                    text: "assertThrows(ArithmeticException)  PASSED",
+                    kind: "pass",
+                },
             ],
-            visual: {type: "throws", name: "ArithmeticException", message: "/ by zero"},
+            visual: {
+                type: "throws",
+                name: "ArithmeticException",
+                message: "/ by zero",
+            },
         }),
     },
     {
@@ -138,17 +167,17 @@ fun \`suma varios pares\`(a: Int, b: Int, expected: Int) {
         captions: ["Cada fila es una ejecución", "add(a, b)", "assertEquals"],
         run: () => {
             const rows = [
-                {expr: "1 + 1", got: calculator.add(1, 1), expected: 2},
-                {expr: "2 + 3", got: calculator.add(2, 3), expected: 5},
-                {expr: "0 + 8", got: calculator.add(0, 8), expected: 8},
-                {expr: "-2 + 5", got: calculator.add(-2, 5), expected: 3},
+                { expr: "1 + 1", got: calculator.add(1, 1), expected: 2 },
+                { expr: "2 + 3", got: calculator.add(2, 3), expected: 5 },
+                { expr: "0 + 8", got: calculator.add(0, 8), expected: 8 },
+                { expr: "-2 + 5", got: calculator.add(-2, 5), expected: 3 },
             ];
             return {
                 lines: rows.map((row) => ({
                     text: `${row.expr} = ${row.got}  PASSED`,
                     kind: "pass" as const,
                 })),
-                visual: {type: "table", rows},
+                visual: { type: "table", rows },
             };
         },
     },

@@ -1,4 +1,4 @@
-import type {Locator, Page} from '@playwright/test';
+import type { Locator, Page } from "@playwright/test";
 
 export class ProductoPage {
     readonly cantidad: Locator;
@@ -6,9 +6,9 @@ export class ProductoPage {
     readonly avisos: Locator;
 
     constructor(page: Page) {
-        this.cantidad = page.getByTestId('quantity');
-        this.agregar = page.getByTestId('add-to-cart');
-        this.avisos = page.getByRole('alert');
+        this.cantidad = page.getByTestId("quantity");
+        this.agregar = page.getByTestId("add-to-cart");
+        this.avisos = page.getByRole("alert");
     }
 
     async agregarAlCarrito(cantidad: number) {

@@ -7,8 +7,23 @@ export type Visual =
     | { type: "assert"; expected: number; actual: number }
     | { type: "throws"; name: string; message: string }
     | { type: "table"; rows: { expr: string; got: number; expected: number }[] }
-    | { type: "split"; equation: string; a: number; op: string; b: number; c: number; focus?: "a" | "op" | "b" | "c" }
-    | { type: "formula"; equation: string; a: number; b: number; c: number; x: number }
+    | {
+          type: "split";
+          equation: string;
+          a: number;
+          op: string;
+          b: number;
+          c: number;
+          focus?: "a" | "op" | "b" | "c";
+      }
+    | {
+          type: "formula";
+          equation: string;
+          a: number;
+          b: number;
+          c: number;
+          x: number;
+      }
     | { type: "mock"; a: number; b: number; c: number; x: number }
     | { type: "first" }
     | { type: "timeline"; events: { label: string; detail: string }[] }

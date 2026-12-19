@@ -1,8 +1,8 @@
 "use client";
 
-import {useCallback, useEffect, useRef, useState} from "react";
-import {consumePcRun, visualFrom} from "@/lib/pc-run";
-import type {OutputLine, Step, Visual} from "@/lib/walkthrough";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { consumePcRun, visualFrom } from "@/lib/pc-run";
+import type { OutputLine, Step, Visual } from "@/lib/walkthrough";
 
 export type Phase = 0 | 1 | 2 | 3;
 export type Engine = "pc" | "navegador";
@@ -109,7 +109,8 @@ export function useWalkthrough(steps: Step[]) {
             }
             if (event.type === "meta") {
                 gotLive = true;
-                const version = typeof payload.version === "string" ? payload.version : "";
+                const version =
+                    typeof payload.version === "string" ? payload.version : "";
                 const jvm = typeof payload.jvm === "string" ? payload.jvm : "";
                 setPcLogs((prev) => [...prev, `JVM ${version}  ${jvm}`]);
             }
@@ -129,7 +130,10 @@ export function useWalkthrough(steps: Step[]) {
                 if (controller.signal.aborted) return;
                 if (!gotLive) {
                     setEngine("navegador");
-                    setPcLogs((prev) => [...prev, `Gradle: código ${code}. Respaldo local.`]);
+                    setPcLogs((prev) => [
+                        ...prev,
+                        `Gradle: código ${code}. Respaldo local.`,
+                    ]);
                 } else if (code !== 0) {
                     setPcLogs((prev) => [...prev, `Proceso: código ${code}.`]);
                 }
@@ -137,7 +141,8 @@ export function useWalkthrough(steps: Step[]) {
             .catch((err: unknown) => {
                 if (controller.signal.aborted) return;
                 setEngine("navegador");
-                const message = err instanceof Error ? err.message : String(err);
+                const message =
+                    err instanceof Error ? err.message : String(err);
                 setPcLogs((prev) => [...prev, `Error: ${message}`]);
             })
             .finally(() => {

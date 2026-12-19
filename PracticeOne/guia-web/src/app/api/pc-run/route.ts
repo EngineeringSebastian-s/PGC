@@ -1,4 +1,4 @@
-import {type ChildProcess, spawn} from "child_process";
+import { type ChildProcess, spawn } from "child_process";
 import fs from "fs";
 import os from "os";
 import path from "path";
@@ -43,11 +43,16 @@ function tallerRoot(): string {
         path.resolve(process.cwd(), "TALLER TDD"),
     ];
     for (const dir of candidates) {
-        if (fs.existsSync(path.join(dir, "p1-java", "gradlew.bat")) && fs.existsSync(path.join(dir, "guia-web"))) {
+        if (
+            fs.existsSync(path.join(dir, "p1-java", "gradlew.bat")) &&
+            fs.existsSync(path.join(dir, "guia-web"))
+        ) {
             return dir;
         }
     }
-    throw new Error("No se encontró p1-java. Ejecuta npm run dev desde guia-web.");
+    throw new Error(
+        "No se encontró p1-java. Ejecuta npm run dev desde guia-web.",
+    );
 }
 
 function sse(data: unknown): string {
@@ -58,7 +63,7 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const step = url.searchParams.get("step")?.trim() ?? "";
     if (!JAVA_STEPS.has(step) && !KOTLIN_STEPS.has(step)) {
-        return Response.json({error: "Paso no permitido"}, {status: 400});
+        return Response.json({ error: "Paso no permitido" }, { status: 400 });
     }
 
     const project = KOTLIN_STEPS.has(step) ? "p1-kotlin" : "p1-java";
@@ -112,21 +117,32 @@ export async function GET(request: Request) {
             };
             request.signal.addEventListener("abort", onAbort);
 
-            const pump = (streamIn: NodeJS.ReadableStream, channel: "stdout" | "stderr") => {
-                const rl = readline.createInterface({input: streamIn});
+            const pump = (
+                streamIn: NodeJS.ReadableStream,
+                channel: "stdout" | "stderr",
+            ) => {
+                const rl = readline.createInterface({ input: streamIn });
                 rl.on("line", (text) => {
                     const trimmed = text.trimEnd();
                     if (trimmed.startsWith("::live::")) {
                         try {
-                            const parsed = JSON.parse(trimmed.slice("::live::".length));
+                            const parsed = JSON.parse(
+                                trimmed.slice("::live::".length),
+                            );
                             send(parsed);
                         } catch {
-                            send({type: "log", payload: {text: trimmed, channel}});
+                            send({
+                                type: "log",
+                                payload: { text: trimmed, channel },
+                            });
                         }
                         return;
                     }
                     if (trimmed.length > 0) {
-                        send({type: "log", payload: {text: trimmed, channel}});
+                        send({
+                            type: "log",
+                            payload: { text: trimmed, channel },
+                        });
                     }
                 });
             };
@@ -135,13 +151,13 @@ export async function GET(request: Request) {
             if (child.stderr) pump(child.stderr, "stderr");
 
             child.on("error", (err) => {
-                send({type: "error", payload: {message: err.message}});
+                send({ type: "error", payload: { message: err.message } });
             });
 
             child.on("close", (code) => {
                 request.signal.removeEventListener("abort", onAbort);
                 if (current === child) current = null;
-                send({type: "done", payload: {code: code ?? 1}});
+                send({ type: "done", payload: { code: code ?? 1 } });
                 try {
                     controller.close();
                 } catch {
