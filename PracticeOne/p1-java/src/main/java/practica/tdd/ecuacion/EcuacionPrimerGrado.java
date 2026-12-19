@@ -1,8 +1,6 @@
 package practica.tdd.ecuacion;
 
-/**
- * Resuelve ax + b = c, es decir x = (c - b) / a.
- */
+/** Resuelve ax + b = c, es decir x = (c - b) / a. */
 public class EcuacionPrimerGrado {
 
     private Parseador parseador = new Parseador();

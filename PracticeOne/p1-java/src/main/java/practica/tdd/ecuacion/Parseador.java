@@ -1,8 +1,8 @@
 package practica.tdd.ecuacion;
 
 /**
- * Separa una ecuación de primer grado del tipo "ax + b = c" o "ax - b = c".
- * parte1 = a, parte2 = b (con signo), parte3 = c.
+ * Separa una ecuación de primer grado del tipo "ax + b = c" o "ax - b = c". parte1 = a, parte2 = b
+ * (con signo), parte3 = c.
  */
 public class Parseador {
 

@@ -12,11 +12,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @ExtendWith(MockitoExtension.class)
 class EcuacionPrimerGradoMockitoTest {
 
-    @InjectMocks
-    private EcuacionPrimerGrado ecuacionPrimerGrado;
+    @InjectMocks private EcuacionPrimerGrado ecuacionPrimerGrado;
 
-    @Mock
-    private Parseador parseador;
+    @Mock private Parseador parseador;
 
     @Test
     void solucionaEcuacionConMenos() {
